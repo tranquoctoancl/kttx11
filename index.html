@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kiểm tra thường xuyên</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 15px; line-height: 1.6; padding-top: 70px; overflow-x: hidden; }
+        .header-bar { position: fixed; top: 0; left: 0; width: 100%; background: #0056b3; color: white; padding: 10px 15px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .header-bar h2 { margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
+        #timer { font-size: 16px; font-weight: bold; background: #dc3545; padding: 5px 10px; border-radius: 5px; white-space: nowrap; }
+        
+        .zalo-warning { background: #fff3cd; color: #856404; padding: 10px; border: 1px solid #ffeeba; border-radius: 5px; margin-bottom: 15px; font-weight: bold; text-align: justify; font-size: 14px; }
+        
+        h3 { color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 5px; margin-top: 30px; text-transform: uppercase; font-size: 18px; }
+        .info-group { margin-bottom: 15px; }
+        .info-group input { width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        
+        .question { background: #f9f9f9; padding: 15px; margin-bottom: 20px; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; width: 100%; overflow-x: auto; }
+        .question-text { white-space: pre-wrap; margin-bottom: 15px; word-wrap: break-word; } 
+        
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+        
+        .options label { display: block; padding: 10px; margin: 8px 0; background: #fff; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .options label:hover { background: #e9e9e9; }
+        
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 15px 0; }
+        .tf-table { width: 100%; border-collapse: collapse; background: #fff; min-width: 320px; }
+        .tf-table td { padding: 10px; border: 1px solid #ccc; }
+        .tf-radio-group { display: flex; gap: 10px; justify-content: center; }
+        .tf-radio-group label { cursor: pointer; font-weight: bold; padding: 5px; border-radius: 3px; transition: 0.3s; }
+        
+        .short-ans-group { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+        .short-ans-box { width: 50px; height: 55px; font-size: 24px; text-align: center; border: 2px solid #007bff; border-radius: 8px; box-sizing: border-box; font-weight: bold; color: #0056b3; background: #fff; transition: 0.3s; }
+        .short-ans-box:focus { border-color: #dc3545; outline: none; box-shadow: 0 0 8px rgba(220,53,69,0.4); }
+        
+        .essay-input { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #6c757d; border-radius: 5px; box-sizing: border-box; height: 150px; resize: vertical; }
+        
+        .solution-box { display: none; margin-top: 15px; padding: 15px; background: #e2f3f5; border-left: 5px solid #17a2b8; border-radius: 5px; overflow-x: auto; }
+        
+        button.submit-btn { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; margin-top: 15px; font-weight: bold; margin-bottom: 5px; }
+        #result { display: none; margin-top: 20px; padding: 15px; border-radius: 5px; text-align: center; font-weight: bold; font-size: 18px; background: #d4edda; color: #155724; border: 1px solid #c3e6cb; margin-bottom: 20px;}
+        
+        #passwordPrompt { display: none; margin-top: 20px; padding: 20px; background: #fff3cd; border: 1px solid #ffeeba; border-radius: 8px; text-align: center; margin-bottom: 40px; }
+        #passwordPrompt h4 { color: #856404; margin-top: 0; margin-bottom: 10px; }
+        #passwordPrompt input { padding: 10px; width: 60%; max-width: 250px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        #passwordPrompt button { width: auto; padding: 10px 20px; background: #17a2b8; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; margin-left: 10px; }
+        
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; }
+    </style>
+    
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$','$'], ['\\(','\\)']],
+            displayMath: [['$$','$$'], ['\\[','\\]']],
+            processEscapes: true
+          },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<!-- TZ-ZOOM-TOOL:CSS:BEGIN -->
+<style id="tz-zoom-style">
+/* ===== Responsive co ban (do uu tien thap :where -> khong de CSS goc) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:where(img,video){max-width:100%;height:auto}
+:where(svg,canvas,iframe,embed,object){max-width:100%}
+:where(pre){max-width:100%;overflow-x:auto}
+:where(.katex-display,.MathJax_Display,mjx-container[display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden}
+
+/* ===== Khung hinh ve + nut Phong to / Thu nho ===== */
+.tz-fig{display:inline-block;max-width:100%;vertical-align:middle;position:relative}
+.tz-fig.tz-block{display:block}
+.tz-fig .tz-scroll{display:block;max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+.tz-fig .tz-scroll>img,.tz-fig .tz-scroll>svg,.tz-fig .tz-scroll>canvas{vertical-align:top}
+.tz-fig .tz-bar,.tz-fig .tz-bar *{all:unset;box-sizing:border-box}
+.tz-fig .tz-bar{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:4px;font-family:"Segoe UI","Segoe UI Symbol",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.tz-fig .tz-bar button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border-radius:50%;background:rgba(17,24,39,.08);color:#374151;font-size:22px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:background .15s,opacity .15s,transform .1s}
+.tz-fig .tz-bar button:hover{background:rgba(17,24,39,.18)}
+.tz-fig .tz-bar button:active{transform:scale(.92)}
+.tz-fig .tz-bar button:disabled{opacity:.3;cursor:not-allowed}
+.tz-fig .tz-bar button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (max-width:600px){
+  .tz-fig .tz-bar button{width:40px;height:40px;font-size:26px}
+}
+@media print{
+  .tz-fig .tz-bar{display:none!important}
+  .tz-fig .tz-scroll{overflow:visible}
+}
+</style>
+<!-- TZ-ZOOM-TOOL:CSS:END -->
+</head>
+<body>
+    <div class="header-bar">
+        <h2>Kiểm tra thường xuyên</h2>
+        <div id="timer">Đang tải...</div>
+    </div>
+    
+    <div class="zalo-warning" id="zaloWarning">
+        ⚠️ CHÚ Ý: Nếu em đang mở bài này trực tiếp trên Zalo/Messenger, hãy bấm vào biểu tượng "Dấu 3 chấm" ở góc phải màn hình và chọn "Mở bằng trình duyệt" (Chrome/Safari) để không bị lỗi kết nối.
+    </div>
+
+    <div style="background: #e9ecef; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-size: 14.5px; border-left: 5px solid #0056b3; line-height: 1.5;">
+        <b style="color: #0056b3;">Barem chấm điểm (Theo chuẩn Bộ GD&ĐT):</b>
+        <ul style="margin: 5px 0 0 0; padding-left: 20px;">
+            <li><b>Phần I (Trắc nghiệm 4 lựa chọn):</b> 0,25 điểm / câu.</li>
+            <li><b>Phần II (Trắc nghiệm Đúng/Sai):</b> Điểm tối đa 1 điểm / câu (Đúng 1 ý: 0,1đ | 2 ý: 0,25đ | 3 ý: 0,5đ | 4 ý: 1,0đ).</li>
+            <li><b>Phần III (Trả lời ngắn):</b> 0,5 điểm / câu.</li>
+        </ul>
+    </div>
+    <div class="info-group">
+        <label>Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên..." required>
+    </div>
+    <div class="info-group">
+        <label>Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Nhập lớp..." required>
+    </div>
+
+    <hr>
+    <form id="quizForm">
+        <h3>PHẦN 1. Câu trắc nghiệm nhiều phương án lựa chọn</h3>
+            <div class="question">
+                <div class="question-text"><b>Câu 1:</b> Cho $\triangle ABC$, có $\widehat{A} + \widehat{B} + \widehat{C}$ bằng bao nhiêu độ?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_1" value="A"> 
+                            <b>A.</b> $90^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_1" value="B"> 
+                            <b>B.</b> $180^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_1" value="C"> 
+                            <b>C.</b> $360^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_1" value="D"> 
+                            <b>D.</b> $120^\circ$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Theo định lí tổng ba góc trong một tam giác, tổng số đo ba góc của $\triangle ABC$ luôn bằng $180^\circ$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 2:</b> Cho $\triangle ABC$ vuông tại $A$. Khẳng định nào sau đây là đúng về hai góc nhọn $\widehat{B}$ và $\widehat{C}$?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_2" value="A"> 
+                            <b>A.</b> $\widehat{B} + \widehat{C} = 90^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_2" value="B"> 
+                            <b>B.</b> $\widehat{B} + \widehat{C} = 180^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_2" value="C"> 
+                            <b>C.</b> $\widehat{B} - \widehat{C} = 90^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_2" value="D"> 
+                            <b>D.</b> $\widehat{B} + \widehat{C} = 60^\circ$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Trong một tam giác vuông, hai góc nhọn phụ nhau (có tổng số đo bằng $90^\circ$).</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 3:</b> Cho $\triangle ABC$ có $\widehat{A} = 50^\circ$ và $\widehat{B} = 70^\circ$. Số đo góc $\widehat{C}$ bằng bao nhiêu?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_3" value="A"> 
+                            <b>A.</b> $50^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_3" value="B"> 
+                            <b>B.</b> $60^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_3" value="C"> 
+                            <b>C.</b> $70^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_3" value="D"> 
+                            <b>D.</b> $80^\circ$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Ta có $\widehat{C} = 180^\circ - (\widehat{A} + \widehat{B}) = 180^\circ - (50^\circ + 70^\circ) = 60^\circ$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 4:</b> Một tam giác có một góc có số đo bằng $105^\circ$ được gọi là:</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_4" value="A"> 
+                            <b>A.</b> Tam giác nhọn
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_4" value="B"> 
+                            <b>B.</b> Tam giác tù
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_4" value="C"> 
+                            <b>C.</b> Tam giác vuông
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_4" value="D"> 
+                            <b>D.</b> Tam giác đều
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Tam giác có một góc tù (góc lớn hơn $90^\circ$ và nhỏ hơn $180^\circ$, ở đây là $105^\circ$) được gọi là tam giác tù.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 5:</b> Cho $\triangle ABC = \triangle DEF$. Khẳng định nào sau đây biểu diễn đúng các cặp cạnh tương ứng bằng nhau?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_5" value="A"> 
+                            <b>A.</b> $AB = DE, BC = EF, AC = DF$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_5" value="B"> 
+                            <b>B.</b> $AB = EF, BC = DE, AC = DF$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_5" value="C"> 
+                            <b>C.</b> $AB = DF, BC = EF, AC = DE$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_5" value="D"> 
+                            <b>D.</b> $AB = DE, BC = DF, AC = EF$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Từ ký hiệu hai tam giác bằng nhau $\triangle ABC = \triangle DEF$, các đỉnh tương ứng là $A \leftrightarrow D, B \leftrightarrow E, C \leftrightarrow F$. Do đó các cạnh tương ứng là $AB = DE, BC = EF, AC = DF$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 6:</b> Cho $\triangle ABC = \triangle MNP$. Biết $AB = 5\text{ cm}$, $BC = 7\text{ cm}$, $MP = 6\text{ cm}$. Chu vi của $\triangle MNP$ bằng:</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_6" value="A"> 
+                            <b>A.</b> $15\text{ cm}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_6" value="B"> 
+                            <b>B.</b> $18\text{ cm}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_6" value="C"> 
+                            <b>C.</b> $20\text{ cm}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_6" value="D"> 
+                            <b>D.</b> $17\text{ cm}$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Vì $\triangle ABC = \triangle MNP$ nên các cạnh tương ứng bằng nhau: $MN = AB = 5\text{ cm}$, $NP = BC = 7\text{ cm}$, $MP = AC = 6\text{ cm}$. Chu vi $\triangle MNP = MN + NP + MP = 5 + 7 + 6 = 18\text{ cm}$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 7:</b> Cho $\triangle MNP = \triangle HIK$. Biết $\widehat{M} = 50^\circ$, $\widehat{I} = 65^\circ$. Số đo $\widehat{K}$ bằng:</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_7" value="A"> 
+                            <b>A.</b> $50^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_7" value="B"> 
+                            <b>B.</b> $65^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_7" value="C"> 
+                            <b>C.</b> $75^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_7" value="D"> 
+                            <b>D.</b> $60^\circ$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Vì $\triangle MNP = \triangle HIK$ nên $\widehat{H} = \widehat{M} = 50^\circ$. Trong $\triangle HIK$, ta có $\widehat{K} = 180^\circ - (\widehat{H} + \widehat{I}) = 180^\circ - (50^\circ + 65^\circ) = 65^\circ$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 8:</b> Nếu ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau theo trường hợp nào?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_8" value="A"> 
+                            <b>A.</b> Cạnh - góc - cạnh (c.g.c)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_8" value="B"> 
+                            <b>B.</b> Cạnh - cạnh - cạnh (c.c.c)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_8" value="C"> 
+                            <b>C.</b> Góc - cạnh - góc (g.c.g)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_8" value="D"> 
+                            <b>D.</b> Cạnh huyền - góc nhọn
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Theo định lí trường hợp bằng nhau thứ nhất của tam giác: Nếu ba cạnh của tam giác này bằng ba cạnh của tam giác kia thì hai tam giác đó bằng nhau (c.c.c).</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 9:</b> Cho $\triangle ABC$ và $\triangle KHF$ có $AB = KH$, $BC = HF$. Cần thêm điều kiện nào sau đây để $\triangle ABC = \triangle KHF$ theo trường hợp cạnh - cạnh - cạnh (c.c.c)?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_9" value="A"> 
+                            <b>A.</b> $AC = KF$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_9" value="B"> 
+                            <b>B.</b> $AC = KH$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_9" value="C"> 
+                            <b>C.</b> $\widehat{B} = \widehat{H}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_9" value="D"> 
+                            <b>D.</b> $\widehat{A} = \widehat{K}$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Để hai tam giác bằng nhau theo trường hợp c.c.c, ta cần điều kiện cặp cạnh thứ ba bằng nhau, tức là $AC = KF$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 10:</b> Cho $\triangle ABC = \triangle DEF$, biết $\widehat{A} = 40^\circ$ và $\widehat{E} = 60^\circ$. Số đo góc $\widehat{C}$ bằng:</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_10" value="A"> 
+                            <b>A.</b> $40^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_10" value="B"> 
+                            <b>B.</b> $60^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_10" value="C"> 
+                            <b>C.</b> $80^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_10" value="D"> 
+                            <b>D.</b> $100^\circ$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Vì $\triangle ABC = \triangle DEF$ nên $\widehat{B} = \widehat{E} = 60^\circ$. Xét $\triangle ABC$, số đo góc $\widehat{C} = 180^\circ - (\widehat{A} + \widehat{B}) = 180^\circ - (40^\circ + 60^\circ) = 80^\circ$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 11:</b> Cho $\triangle ABC$ và $\triangle A'B'C'$ có $AB = A'B'$, $AC = A'C'$. Điều kiện để $\triangle ABC = \triangle A'B'C'$ theo trường hợp cạnh - góc - cạnh (c.g.c) là:</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_11" value="A"> 
+                            <b>A.</b> $\widehat{A} = \widehat{A'}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_11" value="B"> 
+                            <b>B.</b> $\widehat{B} = \widehat{B'}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_11" value="C"> 
+                            <b>C.</b> $\widehat{C} = \widehat{C'}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_11" value="D"> 
+                            <b>D.</b> $BC = B'C'$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Góc xen giữa hai cạnh $AB$ và $AC$ là góc $\widehat{A}$, góc xen giữa hai cạnh $A'B'$ và $A'C'$ là góc $\widehat{A'}$. Do đó cần điều kiện $\widehat{A} = \widehat{A'}$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 12:</b> Trong tam giác $ABC$, góc xen giữa hai cạnh $BC$ và $CA$ là góc nào?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_12" value="A"> 
+                            <b>A.</b> $\widehat{A}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_12" value="B"> 
+                            <b>B.</b> $\widehat{B}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_12" value="C"> 
+                            <b>C.</b> $\widehat{C}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_12" value="D"> 
+                            <b>D.</b> $\widehat{ABC}$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Hai cạnh $BC$ và $CA$ có đỉnh chung là $C$, nên góc xen giữa hai cạnh này chính là góc $\widehat{C}$ (hay góc $\widehat{ACB}$).</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 13:</b> Cho $\triangle ABC$ và $\triangle DEF$ có $\widehat{B} = \widehat{E}$, $BC = EF$. Để $\triangle ABC = \triangle DEF$ theo trường hợp góc - cạnh - góc (g.c.g), cần thêm điều kiện nào?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_13" value="A"> 
+                            <b>A.</b> $\widehat{A} = \widehat{D}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_13" value="B"> 
+                            <b>B.</b> $\widehat{C} = \widehat{F}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_13" value="C"> 
+                            <b>C.</b> $AB = DE$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_13" value="D"> 
+                            <b>D.</b> $AC = DF$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Trường hợp g.c.g yêu cầu cạnh kề hai góc tương ứng bằng nhau. Cạnh $BC$ kề hai góc $\widehat{B}$ và $\widehat{C}$; cạnh $EF$ kề hai góc $\widehat{E}$ và $\widehat{F}$. Đã có $\widehat{B} = \widehat{E}$ và $BC = EF$, nên cần thêm $\widehat{C} = \widehat{F}$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 14:</b> Cho $\triangle ABC$ và $\triangle MNP$ có $AB = MN$, $\widehat{A} = \widehat{M}$. Để $\triangle ABC = \triangle MNP$ theo trường hợp c.g.c thì cần thêm điều kiện nào?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_14" value="A"> 
+                            <b>A.</b> $BC = NP$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_14" value="B"> 
+                            <b>B.</b> $AC = MP$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_14" value="C"> 
+                            <b>C.</b> $\widehat{B} = \widehat{N}$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_14" value="D"> 
+                            <b>D.</b> $\widehat{C} = \widehat{P}$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Góc $\widehat{A}$ là góc xen giữa $AB$ và $AC$; góc $\widehat{M}$ là góc xen giữa $MN$ và $MP$. Đã có $AB = MN, \widehat{A} = \widehat{M}$, do đó cần thêm $AC = MP$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 15:</b> Cho $\triangle ABC$ và $\triangle DEF$ có $AB = DE$, $\widehat{A} = \widehat{D}$ và $\widehat{B} = \widehat{E}$. Khẳng định nào sau đây đúng?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_15" value="A"> 
+                            <b>A.</b> $\triangle ABC = \triangle DEF$ (g.c.g)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_15" value="B"> 
+                            <b>B.</b> $\triangle ABC = \triangle DEF$ (c.g.c)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_15" value="C"> 
+                            <b>C.</b> $\triangle ABC = \triangle DEF$ (c.c.c)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_15" value="D"> 
+                            <b>D.</b> $\triangle ABC = \triangle FED$ (g.c.g)
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Cạnh $AB$ kề hai góc $\widehat{A}, \widehat{B}$ bằng cạnh $DE$ kề hai góc $\widehat{D}, \widehat{E}$. Theo trường hợp góc - cạnh - góc, $\triangle ABC = \triangle DEF$.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 16:</b> Hai tam giác vuông bằng nhau theo trường hợp cạnh huyền - góc nhọn nếu chúng có:</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_16" value="A"> 
+                            <b>A.</b> Cạnh huyền và một góc nhọn của tam giác vuông này bằng cạnh huyền và một góc nhọn của tam giác vuông kia
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_16" value="B"> 
+                            <b>B.</b> Hai cạnh huyền bằng nhau và hai góc vuông bằng nhau
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_16" value="C"> 
+                            <b>C.</b> Một cạnh góc vuông và một góc nhọn kề bằng nhau
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_16" value="D"> 
+                            <b>D.</b> Hai góc nhọn tương ứng bằng nhau
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Theo định lí, nếu cạnh huyền và một góc nhọn của tam giác vuông này bằng cạnh huyền và một góc nhọn của tam giác vuông kia thì hai tam giác vuông đó bằng nhau.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 17:</b> Cho $\triangle ABC$ vuông tại $A$ và $\triangle DEF$ vuông tại $D$ có $BC = EF$ và $AB = DE$. Hai tam giác đó bằng nhau theo trường hợp nào?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_17" value="A"> 
+                            <b>A.</b> Cạnh huyền - cạnh góc vuông
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_17" value="B"> 
+                            <b>B.</b> Cạnh - góc - cạnh
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_17" value="C"> 
+                            <b>C.</b> Cạnh huyền - góc nhọn
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_17" value="D"> 
+                            <b>D.</b> Hai cạnh góc vuông
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>$BC$ và $EF$ là hai cạnh huyền, $AB$ và $DE$ là hai cạnh góc vuông. Do đó $\triangle ABC = \triangle DEF$ theo trường hợp cạnh huyền - cạnh góc vuông.</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 18:</b> Cho $\triangle ABC$ vuông tại $A$ và $\triangle MNP$ vuông tại $M$ có $AB = MN$ và $AC = MP$. Khẳng định nào sau đây đúng?</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_18" value="A"> 
+                            <b>A.</b> $\triangle ABC = \triangle MNP$ (hai cạnh góc vuông)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_18" value="B"> 
+                            <b>B.</b> $\triangle ABC = \triangle MNP$ (cạnh huyền - góc nhọn)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_18" value="C"> 
+                            <b>C.</b> $\triangle ABC = \triangle MNP$ (cạnh huyền - cạnh góc vuông)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_18" value="D"> 
+                            <b>D.</b> $\triangle ABC = \triangle PMN$ (g.c.g)
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Hai tam giác vuông có hai cạnh góc vuông tương ứng bằng nhau thì bằng nhau theo trường hợp hai cạnh góc vuông (bản chất là c.g.c với góc vuông kẹp giữa).</div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 19:</b> Cho hình vẽ sau: 
+	<div class="table-responsive" style="text-align:center; margin:10px 0;"><!-- This file was generated by dvisvgm 2.13.3 --><svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='108.977pt' height='75.821pt' viewBox='0 -75.821 108.977 75.821'><g id='page1'><g transform='matrix(1 0 0 -1 0 0)'><path d='M96.878601 28.57373C97.3486 28.5578 97.39641 28.53373 97.39641 28.35842C97.39641 28.28686 97.37266 28.19123 97.32485 28.01592C97.30891 27.95998 97.29298 27.90436 97.28485 27.86436L97.26891 27.80873L96.185163 23.816547V23.784672C96.185163 23.601234 96.798913 23.362484 97.24516 23.362484C98.44829 23.362484 99.7711 24.75686 99.7711 26.0078C99.7711 26.56561 99.38048 26.96405 98.84673 26.96405C98.28891 26.96405 97.87454 26.63748 97.30891 25.76092C97.72329 27.27467 97.77891 27.48998 98.13766 28.85248L98.09766 28.89248C97.69923 28.82061 97.41235 28.7728 96.878601 28.70905V28.57373ZM98.5361 26.57373C98.8786 26.57373 99.09391 26.31061 99.09391 25.88842C99.09391 25.36248 98.68735 24.50967 98.21735 24.015609C97.92235 23.712797 97.57985 23.545609 97.23704 23.545609C96.990163 23.545609 96.870475 23.633109 96.870475 23.816547C96.870475 24.294672 97.10954 25.06748 97.44423 25.65717C97.79485 26.27092 98.1536 26.57373 98.5361 26.57373Z'/><path d='M99.69923 62.594577C99.57985 62.47489 99.53204 62.435202 99.4761 62.371452C99.23704 62.124265 99.1336 62.044577 99.06204 62.044577C98.99829 62.044577 98.95048 62.09239 98.95048 62.148327C98.95048 62.307702 99.28485 63.6702 99.65954 65.04083C99.68329 65.12051 99.69141 65.13645 99.70735 65.20802L99.65141 65.23208L99.16548 65.17614L99.14173 65.15239L99.05391 64.76989C98.99016 65.06458 98.75923 65.23208 98.41641 65.23208C97.36454 65.23208 96.13735 63.77395 96.13735 62.51489C96.13735 61.957077 96.440163 61.630515 96.950163 61.630515C97.50798 61.630515 97.85079 61.893327 98.55204 62.88145C98.39266 62.25989 98.3686 62.15614 98.3686 61.96489C98.3686 61.733953 98.46423 61.638328 98.68735 61.638328C99.0061 61.638328 99.20548 61.789578 99.79485 62.51489L99.69923 62.594577ZM98.46423 65.05676C98.73516 65.04083 98.91048 64.84958 98.91048 64.57083C98.91048 63.90145 98.51204 62.96114 97.96235 62.371452C97.7711 62.15614 97.50016 62.020827 97.26891 62.020827C96.990163 62.020827 96.806725 62.251765 96.806725 62.618327C96.806725 63.04864 97.10954 63.86958 97.45235 64.36364C97.7711 64.82583 98.14548 65.08051 98.46423 65.05676Z'/><path d='M60.19598 50.54954L60.09223 50.58954C59.79755 50.135168 59.6938 50.063606 59.33536 50.063606H57.43098L58.76973 51.46611C59.4788 52.20704 59.78942 52.81267 59.78942 53.43423C59.78942 54.23111 59.14411 54.84454 58.31536 54.84454C57.87723 54.84454 57.46286 54.66923 57.167858 54.35048C56.912858 54.07954 56.793483 53.82454 56.657858 53.25892L56.825358 53.21892C57.144108 53.99986 57.43098 54.25486 57.98067 54.25486C58.65005 54.25486 59.10442 53.80079 59.10442 53.13142C59.10442 52.50986 58.73786 51.76892 58.06848 51.05954L56.650046 49.553606V49.457981H59.75755L60.19598 50.54954Z'/><path d='M43.68372 52.62057L42.249341 51.89557V51.78401C42.344966 51.82369 42.43278 51.85557 42.46465 51.87151C42.60809 51.92745 42.7434 51.95932 42.82309 51.95932C42.99059 51.95932 43.06215 51.83963 43.06215 51.58463V47.974945C43.06215 47.712132 42.9984 47.528695 42.8709 47.457132C42.75153 47.385257 42.63997 47.361507 42.305278 47.353382V47.234007H44.50465V47.353382C43.87497 47.361507 43.74747 47.441195 43.74747 47.823695V52.60463L43.68372 52.62057Z'/><path d='M72.40973 28.03653L70.975352 27.31153V27.19997C71.070977 27.23966 71.15879 27.27153 71.19066 27.28747C71.3341 27.34341 71.46941 27.37528 71.5491 27.37528C71.7166 27.37528 71.78816 27.25559 71.78816 27.00059V23.390906C71.78816 23.128094 71.72441 22.944656 71.59691 22.873094C71.47754 22.801219 71.36598 22.777469 71.031289 22.769344V22.649969H73.23066V22.769344C72.60098 22.777469 72.47348 22.857156 72.47348 23.239656V28.02059L72.40973 28.03653Z'/><path d='M5.867188 19.84375H97.9961M5.867188 58.1094H97.9961M33.7109 69.9531L93.8437 9.8203' stroke='#000' fill='none' stroke-width='.3985' stroke-miterlimit='10' stroke-linecap='round' stroke-linejoin='round'/><path d='M84.5703 19.84375C84.5703 20.253906 84.2344 20.589843 83.8242 20.589843C83.4102 20.589843 83.0742 20.253906 83.0742 19.84375C83.0742 19.429687 83.4102 19.097656 83.8242 19.097656C84.2344 19.097656 84.5703 19.429687 84.5703 19.84375Z'/><path d='M83.261234 22.584039H85.50842C86.75936 22.584039 87.61998 23.237476 87.61998 24.17779C87.61998 24.47248 87.52436 24.75154 87.34905 24.92685C87.18967 25.10998 87.0303 25.2056 86.61592 25.38091C87.18155 25.51654 87.4128 25.61216 87.6678 25.83498C87.89092 26.02623 88.0103 26.29716 88.0103 26.61591C88.0103 27.3731 87.44467 27.78748 86.41686 27.78748H84.36092V27.65998C84.85498 27.61998 84.97436 27.55623 84.97436 27.3331C84.97436 27.21373 84.94248 27.01435 84.88686 26.8231L83.906547 23.301226C83.763109 22.839039 83.707484 22.791226 83.261234 22.711539V22.584039ZM85.22155 25.22154C85.73936 25.22154 86.07405 25.18966 86.23342 25.12591C86.55998 24.9906 86.75936 24.63998 86.75936 24.20966C86.75936 23.349039 86.16967 22.823101 85.19748 22.823101C84.8628 22.823101 84.68748 22.942476 84.68748 23.157789C84.68748 23.253414 84.78311 23.63591 84.96655 24.27341C85.06998 24.63185 85.1178 24.81529 85.22155 25.22154ZM85.81905 27.32529C85.86686 27.5006 85.96248 27.54841 86.27342 27.54841C86.91061 27.54841 87.20561 27.27748 87.20561 26.68779C87.20561 26.23341 87.01436 25.88279 86.67155 25.69185C86.40092 25.53248 86.01842 25.47654 85.30123 25.47654L85.81905 27.32529Z'/><path d='M46.3047 58.1133C46.3047 58.5273 45.9727 58.8633 45.5586 58.8633S44.8125 58.5273 44.8125 58.1133C44.8125 57.7031 45.1445 57.3672 45.5586 57.3672S46.3047 57.7031 46.3047 58.1133Z'/><path d='M48.60209 61.146511C48.14803 61.186198 48.10022 61.249948 47.99646 61.831823L47.24771 66.34182H47.04053L44.72959 62.35776C44.100215 61.297761 44.020528 61.210261 43.701778 61.146511V61.019011H45.19178V61.146511C44.785215 61.186198 44.721465 61.226198 44.721465 61.425261C44.721465 61.576823 44.745528 61.648386 44.88084 61.919323L45.33522 62.81995H47.08834L47.24771 61.775886C47.25553 61.704323 47.26365 61.632448 47.26365 61.568698C47.26365 61.265886 47.15209 61.194323 46.64209 61.146511V61.019011H48.60209V61.146511ZM45.5024 63.10682L46.69772 65.17839L47.04834 63.10682H45.5024Z'/></g></g></svg></div>
+	$\widehat{A}_2$ và $\widehat{B}_1$ là cặp góc</div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_19" value="A"> 
+                            <b>A.</b> \( so le trong \)
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_19" value="B"> 
+                            <b>B.</b> đồng vị
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_19" value="C"> 
+                            <b>C.</b> đối đỉnh
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_19" value="D"> 
+                            <b>D.</b> kề bù
+                        </label>
+                        </div>
+                
+            </div>
+            
+            <div class="question">
+                <div class="question-text"><b>Câu 20:</b> Cho hình vẽ bên, biết $a \parallel b$, $\widehat{A}_1 = 45^\circ$. Số đo $x$ là<div style='text-align:center; margin:10px 0;'><div class="table-responsive" style="text-align:center; margin:10px 0;"><!-- This file was generated by dvisvgm 2.13.3 --><svg version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='86.301pt' height='69.197pt' viewBox='0 -69.197 86.301 69.197'><g id='page1'><g transform='matrix(1 0 0 -1 0 0)'><path d='M66.525267 23.00098H68.77245C70.02339 23.00098 70.88402 23.654417 70.88402 24.59473C70.88402 24.88942 70.78839 25.16848 70.61308 25.34379C70.4537 25.52692 70.29433 25.62254 69.87995 25.79785C70.44558 25.93348 70.67683 26.02911 70.93183 26.25192C71.15495 26.44317 71.27433 26.7141 71.27433 27.03286C71.27433 27.79004 70.7087 28.20442 69.68089 28.20442H67.62495V28.07692C68.11902 28.03692 68.23839 27.97317 68.23839 27.75004C68.23839 27.63067 68.20652 27.43129 68.15089 27.24004L67.170579 23.718167C67.027142 23.25598 66.971517 23.208167 66.525267 23.12848V23.00098ZM68.48558 25.63848C69.00339 25.63848 69.33808 25.6066 69.49745 25.54285C69.82402 25.40754 70.02339 25.05692 70.02339 24.6266C70.02339 23.76598 69.4337 23.240042 68.46152 23.240042C68.12683 23.240042 67.95152 23.359417 67.95152 23.57473C67.95152 23.670355 68.04714 24.05285 68.23058 24.69036C68.33402 25.04879 68.38183 25.23223 68.48558 25.63848ZM69.08308 27.74223C69.13089 27.91754 69.22652 27.96535 69.53745 27.96535C70.17464 27.96535 70.46964 27.69442 70.46964 27.10473C70.46964 26.65035 70.27839 26.29973 69.93558 26.10879C69.66495 25.94942 69.28245 25.89348 68.56527 25.89348L69.08308 27.74223Z'/><path d='M46.28404 47.933474C45.82998 47.973161 45.78217 48.036911 45.67842 48.618786L44.92967 53.12879H44.72248L42.411544 49.14472C41.782169 48.084724 41.702481 47.997224 41.383731 47.933474V47.805974H42.87373V47.933474C42.467169 47.973161 42.403419 48.013161 42.403419 48.212224C42.403419 48.363786 42.427481 48.435349 42.562794 48.706286L43.01717 49.60691H44.77029L44.92967 48.562849C44.93748 48.491286 44.94561 48.419411 44.94561 48.355661C44.94561 48.052849 44.83404 47.981286 44.32404 47.933474V47.805974H46.28404V47.933474ZM43.18436 49.89379L44.37967 51.96535L44.73029 49.89379H43.18436Z'/><path d='M10.980468 44.2852H80.4336M10.980468 19.480468H80.4336M72.9922 9.55859L19.22656 63.3281' stroke='#000' fill='none' stroke-width='.3985' stroke-miterlimit='10' stroke-linejoin='bevel'/><path d='M12.68715 50.418582C12.56778 50.298894 12.51997 50.259207 12.46403 50.195457C12.22497 49.948269 12.12153 49.868582 12.04997 49.868582C11.98622 49.868582 11.9384 49.916394 11.9384 49.972332C11.9384 50.131707 12.27278 51.49421 12.64747 52.86483C12.67122 52.94452 12.67934 52.96046 12.69528 53.03202L12.63934 53.05608L12.1534 53.00014L12.12965 52.97639L12.04184 52.59389C11.97809 52.88858 11.74715 53.05608 11.40434 53.05608C10.35247 53.05608 9.125278 51.59796 9.125278 50.338894C9.125278 49.781082 9.428091 49.454519 9.938091 49.454519C10.4959 49.454519 10.83872 49.717332 11.53997 50.70546C11.38059 50.083894 11.35653 49.980144 11.35653 49.788894C11.35653 49.557957 11.45215 49.462332 11.67528 49.462332C11.99403 49.462332 12.1934 49.613582 12.78278 50.338894L12.68715 50.418582ZM11.45215 52.88077C11.72309 52.86483 11.8984 52.67358 11.8984 52.39483C11.8984 51.72546 11.49997 50.78514 10.95028 50.195457C10.75903 49.980144 10.48809 49.844832 10.25684 49.844832C9.978091 49.844832 9.794653 50.075769 9.794653 50.442332C9.794653 50.87264 10.09747 51.69358 10.44028 52.18764C10.75903 52.64983 11.1334 52.90452 11.45215 52.88077Z'/><path d='M9.866528 28.84976C10.33653 28.83382 10.38434 28.80976 10.38434 28.63445C10.38434 28.56289 10.36059 28.46726 10.31278 28.29195C10.29684 28.23601 10.2809 28.18039 10.27278 28.14039L10.25684 28.08476L9.173091 24.092574V24.060699C9.173091 23.877261 9.786841 23.638511 10.23309 23.638511C11.43622 23.638511 12.75903 25.03289 12.75903 26.28382C12.75903 26.84164 12.3684 27.24007 11.83465 27.24007C11.27684 27.24007 10.86247 26.91351 10.29684 26.03695C10.71122 27.5507 10.76684 27.76601 11.12559 29.12851L11.08559 29.16851C10.68715 29.09664 10.40028 29.04882 9.866528 28.98507V28.84976ZM11.52403 26.84976C11.86653 26.84976 12.08184 26.58664 12.08184 26.16445C12.08184 25.63851 11.67528 24.7857 11.20528 24.291636C10.91028 23.988824 10.56778 23.821636 10.22497 23.821636C9.978091 23.821636 9.858403 23.909136 9.858403 24.092574C9.858403 24.570699 10.09747 25.34351 10.43215 25.9332C10.78278 26.54695 11.14153 26.84976 11.52403 26.84976Z'/><path d='M67.17206 9.92171C66.73362 9.451397 66.423 9.276085 66.03237 9.276085C65.57831 9.276085 65.307371 9.618897 65.307371 10.18452C65.307371 10.86202 65.58612 11.57109 66.03237 12.0414C66.26362 12.28046 66.58237 12.42359 66.893 12.42359C67.07643 12.42359 67.19581 12.35984 67.19581 12.26452C67.19581 12.22452 67.17987 12.18484 67.148 12.11296C67.09237 12.00952 67.07643 11.95359 67.07643 11.88202C67.07643 11.69077 67.19581 11.57921 67.38706 11.57921C67.60237 11.57921 67.76956 11.73859 67.76956 11.94577C67.76956 12.31202 67.41112 12.59109 66.933 12.59109C65.73768 12.59109 64.622059 11.42765 64.622059 10.18452C64.622059 9.427647 65.052371 8.989522 65.79331 8.989522C66.383 8.989522 66.82143 9.236397 67.29956 9.842023L67.17206 9.92171Z'/><path d='M30.25 52.3047C28.125 50.1758 26.9297 47.293 26.9297 44.2852' stroke='#000' fill='none' stroke-width='.3985' stroke-miterlimit='10' stroke-linejoin='bevel'/><path d='M19.74075 54.8146L18.306372 54.0896V53.97803C18.401997 54.01772 18.48981 54.0496 18.52168 54.06553C18.66512 54.12147 18.80044 54.15335 18.88012 54.15335C19.04762 54.15335 19.11919 54.03366 19.11919 53.77866V50.168971C19.11919 49.906159 19.05544 49.722721 18.92793 49.651159C18.80856 49.579284 18.697 49.555534 18.36231 49.547409V49.428034H20.56168V49.547409C19.932 49.555534 19.8045 49.635221 19.8045 50.017721V54.79866L19.74075 54.8146Z'/><path d='M55.0508 27.5C52.9258 25.37109 51.7305 22.48828 51.7305 19.480468' stroke='#000' fill='none' stroke-width='.3985' stroke-miterlimit='10' stroke-linejoin='bevel'/><path d='M45.63743 26.488404C45.57368 26.416842 45.53368 26.369029 45.46212 26.273404C45.27868 26.034342 45.18305 25.954654 45.09555 25.954654C44.97587 25.954654 44.9043 26.058092 44.84837 26.281217C44.83243 26.344967 44.82462 26.392779 44.81649 26.416842C44.61743 27.22153 44.52962 27.58809 44.52962 27.70778C44.88024 28.32122 45.16712 28.67184 45.31055 28.67184C45.35837 28.67184 45.42212 28.64809 45.5018 28.60809C45.59743 28.55247 45.65337 28.53653 45.7168 28.53653C45.8843 28.53653 45.99587 28.6559 45.99587 28.8234C45.99587 28.99059 45.86024 29.11809 45.66899 29.11809C45.31868 29.11809 45.01587 28.83122 44.46587 27.97872L44.37837 28.41684C44.2668 28.95872 44.17899 29.11809 43.96399 29.11809C43.78868 29.11809 43.51774 29.04622 43.031492 28.88684L42.943992 28.85497L42.975867 28.73559C43.278679 28.80747 43.350242 28.8234 43.422117 28.8234C43.62118 28.8234 43.66899 28.75153 43.78055 28.2734L44.0118 27.2934L43.358367 26.360904C43.198992 26.121842 43.039617 25.978404 42.951804 25.978404C42.903992 25.978404 42.824304 26.002467 42.744617 26.050279C42.641179 26.105904 42.553367 26.129967 42.489617 26.129967C42.338367 26.129967 42.218992 26.010279 42.218992 25.850904C42.218992 25.643717 42.378367 25.516529 42.617117 25.516529C42.864304 25.516529 42.959929 25.588092 43.358367 26.074029C43.57337 26.329029 43.74087 26.544342 44.07555 27.00653L44.31462 26.050279C44.41805 25.643717 44.5218 25.516529 44.7768 25.516529C45.07962 25.516529 45.2868 25.707467 45.74868 26.424654L45.63743 26.488404Z'/></g></g></svg></div></div></div>
+                <div class="options">
+                        <label>
+                            <input type="radio" name="P1_Cau_20" value="A"> 
+                            <b>A.</b> $135^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_20" value="B"> 
+                            <b>B.</b> $45^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_20" value="C"> 
+                            <b>C.</b> $50^\circ$
+                        </label>
+                        
+                        <label>
+                            <input type="radio" name="P1_Cau_20" value="D"> 
+                            <b>D.</b> $60^\circ$
+                        </label>
+                        </div>
+                <div class="solution-box"><b>Lời giải chi tiết:</b><br>Vì $a \parallel b$ nên $x=\widehat{A}_1=45^\circ$ (do hai góc đồng vị).</div>
+            </div>
+            
+        <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Nộp Bài</button>
+        <button type="button" class="submit-btn" id="viewSolBtn" onclick="showPasswordPrompt()" style="background: #17a2b8;">Xem Đáp Án & Lời Giải</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <div id="passwordPrompt">
+        <h4>Mở Khóa Lời Giải</h4>
+        <p style="color: #856404; font-size: 14px; margin-top: 0;">Nhập mật khẩu từ Giáo viên để xem đáp án chi tiết.</p>
+        <input type="password" id="solPassword" placeholder="Nhập mật khẩu...">
+        <button type="button" onclick="checkPassword()">Xem</button>
+    </div>
+
+    <script>
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        if ((ua.indexOf("FBAN") === -1) && (ua.indexOf("FBAV") === -1) && (ua.indexOf("Zalo") === -1)) {
+            document.getElementById("zaloWarning").style.display = "none";
+        }
+
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxvHwT38uwnOI4NFPP17TZ_2Y3yLXWHAHnLi1bm13ZwZmgDjqwL1AbfxBhkWdHTgkVPhg/exec"; 
+        const correctAnswers = {"P1_Cau_1": "B", "P1_Cau_2": "A", "P1_Cau_3": "B", "P1_Cau_4": "B", "P1_Cau_5": "A", "P1_Cau_6": "B", "P1_Cau_7": "B", "P1_Cau_8": "B", "P1_Cau_9": "A", "P1_Cau_10": "C", "P1_Cau_11": "A", "P1_Cau_12": "C", "P1_Cau_13": "B", "P1_Cau_14": "B", "P1_Cau_15": "A", "P1_Cau_16": "A", "P1_Cau_17": "A", "P1_Cau_18": "A", "P1_Cau_19": "A", "P1_Cau_20": "B"};
+        // TZ-SHUFFLE:BEGIN
+        // Tron thu tu cau hoi (trong tung phan) va cac phuong an A/B/C/D moi lan mo file.
+        function shuffleArray(items) {
+            for (let i = items.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [items[i], items[j]] = [items[j], items[i]];
+            }
+            return items;
+        }
+
+        function shuffleQuizOnLoad() {
+            const form = document.getElementById('quizForm');
+            if (!form) return;
+
+            // Tron cau hoi ben trong tung phan, khong dua cau sang phan khac.
+            const headings = Array.from(form.querySelectorAll(':scope > h3'));
+            headings.forEach(heading => {
+                const slots = [];
+                let node = heading.nextElementSibling;
+                while (node && node.tagName !== 'H3') {
+                    if (node.classList.contains('question')) slots.push(node);
+                    node = node.nextElementSibling;
+                }
+                if (slots.length > 1) {
+                    // Dat moc (comment) tai vi tri tung cau roi doi cho: khong bao gio lam mat cau nao.
+                    const markers = slots.map(slot => {
+                        const marker = document.createComment('');
+                        slot.parentNode.insertBefore(marker, slot);
+                        return marker;
+                    });
+                    const shuffled = shuffleArray([...slots]);
+                    shuffled.forEach((question, i) => markers[i].replaceWith(question));
+                }
+
+                // Danh lai so cau theo thu tu dang hien thi trong tung phan: 1, 2, 3, ...
+                const questionsInSection = [];
+                let current = heading.nextElementSibling;
+                while (current && current.tagName !== 'H3') {
+                    if (current.classList.contains('question')) questionsInSection.push(current);
+                    current = current.nextElementSibling;
+                }
+                questionsInSection.forEach((question, index) => {
+                    const numberLabel = question.querySelector('.question-text > b');
+                    if (numberLabel && /^C\u00e2u\s*\d+\s*:/i.test(numberLabel.textContent.trim())) {
+                        numberLabel.textContent = `C\u00e2u ${index + 1}:`;
+                    }
+                });
+            });
+
+            // Tron 4 lua chon; cap nhat A/B/C/D va khoa dap an theo vi tri moi.
+            form.querySelectorAll('.question').forEach(question => {
+                const options = question.querySelector('.options');
+                if (!options) return;
+                const labels = Array.from(options.querySelectorAll(':scope > label')).filter(label => label.querySelector('input[type="radio"][name^="P1_Cau_"]'));
+                if (labels.length < 2) return;
+                const inputName = labels[0].querySelector('input').name;
+                const correctLabel = labels.find(label => label.querySelector('input').value === correctAnswers[inputName]);
+                const shuffled = shuffleArray([...labels]);
+                shuffled.forEach((label, index) => {
+                    const input = label.querySelector('input');
+                    const letter = String.fromCharCode(65 + index);
+                    input.value = letter;
+                    const marker = label.querySelector('b');
+                    if (marker) marker.textContent = letter + '.';
+                    options.appendChild(label);
+                    if (label === correctLabel) correctAnswers[inputName] = letter;
+                });
+            });
+        }
+        shuffleQuizOnLoad();
+        // TZ-SHUFFLE:END
+        let isSubmitted = false;
+        
+        function moveNext(current, nextId) {
+            if (current.value.length > 1) current.value = current.value.slice(0, 1);
+            if (current.value.length === 1 && nextId) document.getElementById(nextId).focus();
+        }
+        function movePrev(e, current, prevId) {
+            if (e.key === "Backspace" && current.value === "" && prevId) document.getElementById(prevId).focus();
+        }
+
+        let timeLimit = 45 * 60;
+        let timerEl = document.getElementById("timer");
+        let countdown = setInterval(function() {
+            if(isSubmitted) { clearInterval(countdown); return; }
+            if(timeLimit <= 0) {
+                clearInterval(countdown);
+                timerEl.innerHTML = "HẾT GIỜ!";
+                alert("Đã hết thời gian làm bài. Hệ thống tự động nộp bài!");
+                submitQuiz(true); 
+            } else {
+                let m = Math.floor(timeLimit / 60);
+                let s = timeLimit % 60;
+                timerEl.innerHTML = m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+                timeLimit--;
+            }
+        }, 1000);
+
+        function submitQuiz(autoSubmit = false) {
+            if(isSubmitted) return;
+            const name = document.getElementById('studentName').value;
+            const className = document.getElementById('studentClass').value;
+            
+            if(!autoSubmit && (!name || !className)) {
+                alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp!");
+                return;
+            }
+
+            isSubmitted = true;
+            timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            const form = document.getElementById('quizForm');
+            let score = 0;
+            let answersDetail = [];
+
+            for (let i = 1; i <= 20; i++) {
+                const qName = `P1_Cau_${i}`;
+                const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                let ans = selected ? selected.value : "Bỏ trống";
+                answersDetail.push(`${qName}:${ans}`);
+                const correctVal = correctAnswers[qName];
+                if (selected && selected.value === correctVal) score += 0.25;
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 0; i++) {
+                let correctCount = 0;
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                        let ans = selected ? selected.value : "Bỏ trống";
+                        answersDetail.push(`${qName}:${ans}`);
+                        const correctVal = correctAnswers[qName];
+                        if (selected && selected.value === correctVal) correctCount++;
+                    }
+                });
+                if (correctCount === 1) score += 0.1;
+                else if (correctCount === 2) score += 0.25;
+                else if (correctCount === 3) score += 0.5;
+                else if (correctCount === 4) score += 1.0;
+            }
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    for (let j = 1; j <= 4; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box && box.value) ans += box.value;
+                    }
+                    answersDetail.push(`${qName}:${ans || 'Bỏ trống'}`);
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    if (isCorrect) score += 0.5;
+                }
+            }
+
+            const finalScoreString = `${score.toFixed(2)}/10`;
+            const logString = `${finalScoreString} | CT: ${answersDetail.join(", ")}`;
+
+            document.getElementById('submitBtn').style.display = 'none';
+            const allInputs = document.querySelectorAll('#quizForm input, #quizForm textarea');
+            allInputs.forEach(input => input.disabled = true);
+
+            const resDiv = document.getElementById('result');
+            resDiv.style.display = 'block';
+            resDiv.innerHTML = `Đang gửi kết quả...`;
+
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    'name': name || "Vô danh (Hết giờ)",
+                    'className': className || "N/A",
+                    'score': logString
+                })
+            }).then(() => {
+                resDiv.innerHTML = `Nộp bài thành công!<br>Điểm của bạn: <span style="font-size: 24px; color: red;">${finalScoreString}</span>`;
+            }).catch(err => {
+                resDiv.innerHTML = `Nộp bài thành công (Mạng yếu).<br>Điểm: <span style="font-size: 24px; color: red;">${finalScoreString}</span>`;
+            });
+        }
+        
+        function showPasswordPrompt() {
+            document.getElementById('passwordPrompt').style.display = 'block';
+            document.getElementById('viewSolBtn').style.display = 'none';
+            document.getElementById('passwordPrompt').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function checkPassword() {
+            const entered = document.getElementById('solPassword').value;
+            if (entered === "123456789") {
+                document.getElementById('passwordPrompt').style.display = 'none';
+                revealSolutions();
+            } else {
+                alert("Mật khẩu không chính xác! Vui lòng liên hệ Giáo viên.");
+            }
+        }
+
+        function revealSolutions() {
+            isSubmitted = true;
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            const allInputs = document.querySelectorAll('#quizForm input, #quizForm textarea');
+            allInputs.forEach(input => input.disabled = true);
+
+            const form = document.getElementById('quizForm');
+            
+            for (let i = 1; i <= 20; i++) {
+                const qName = `P1_Cau_${i}`;
+                const correctVal = correctAnswers[qName];
+                const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                allRadios.forEach(radio => {
+                    const lbl = radio.closest('label');
+                    if (radio.value === correctVal) {
+                        lbl.style.backgroundColor = '#d4edda';
+                        lbl.style.borderColor = '#28a745';
+                    } else if (radio.checked) {
+                        lbl.style.backgroundColor = '#f8d7da';
+                        lbl.style.borderColor = '#dc3545';
+                    } else {
+                        lbl.style.opacity = '0.5';
+                    }
+                });
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 0; i++) {
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const correctVal = correctAnswers[qName];
+                        const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                        allRadios.forEach(radio => {
+                            const lbl = radio.closest('label');
+                            if (radio.value === correctVal) {
+                                lbl.style.backgroundColor = '#d4edda';
+                                lbl.style.color = '#155724';
+                            } else if (radio.checked) {
+                                lbl.style.backgroundColor = '#f8d7da';
+                                lbl.style.color = '#721c24';
+                            } else {
+                                lbl.style.opacity = '0.5';
+                            }
+                        });
+                    }
+                });
+            }
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    let boxes = [];
+                    for (let j = 1; j <= 4; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box) {
+                            boxes.push(box);
+                            if (box.value) ans += box.value;
+                        }
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    boxes.forEach(box => {
+                        if (isCorrect) {
+                            box.style.backgroundColor = '#d4edda';
+                            box.style.borderColor = '#28a745';
+                            box.style.color = '#155724';
+                        } else {
+                            box.style.backgroundColor = '#f8d7da';
+                            box.style.borderColor = '#dc3545';
+                            box.style.color = '#721c24';
+                        }
+                    });
+
+                    const group = document.querySelector(`#${qName}_1`).closest('.options');
+                    let correctDiv = document.createElement('div');
+                    correctDiv.style.marginTop = '10px';
+                    correctDiv.innerHTML = `<span style="color:#28a745; font-weight:bold; font-size:16px;">Đáp án đúng: ${correctAnswers[qName]}</span>`;
+                    group.appendChild(correctDiv);
+                }
+            }
+
+            const solutions = document.querySelectorAll('.solution-box');
+            solutions.forEach(box => box.style.display = 'block');
+        }
+    </script>
+<!-- TZ-ZOOM-TOOL:JS:BEGIN -->
+<script id="tz-zoom-script">
+(function () {
+  'use strict';
+  if (window.__tzFigInit) { return; }
+  window.__tzFigInit = true;
+
+  var STEP = 0.2;   // moi lan bam: 20%
+  var MAX = 3;      // phong to toi da 3 lan kich thuoc goc
+  var MIN = 0.4;    // thu nho toi thieu 40%
+  var DUR = 400;    // hieu ung 0,4 giay
+  var MIN_W = 90;   // hinh nho hon (rong x cao, px) duoc coi la bieu tuong/cong thuc -> bo qua
+  var MIN_H = 50;
+  var EPS = 0.001;
+  var KEEP = ['width', 'height', 'maxWidth', 'transition', 'flexShrink'];
+  var SKIP = '.tz-fig, mjx-container, .katex, .katex-display, .MathJax, .MathJax_Display, ' +
+             '.MathJax_SVG, .MathJax_SVG_Display, math, [data-tz-skip], button, [role="button"]';
+  var seen = new WeakSet();
+  var figs = [];
+  var timer = 0;
+
+  function stop(e) { e.preventDefault(); e.stopPropagation(); }
+
+  function restoreProps(s) {
+    for (var i = 0; i < KEEP.length; i++) { s.el.style[KEEP[i]] = s.saved[KEEP[i]]; }
+  }
+
+  function refresh(s) {
+    var pct = Math.round(s.z * 100) + '%';
+    s.btnIn.title = 'Ph\u00F3ng to (' + pct + ')';
+    s.btnOut.title = 'Thu nh\u1ECF (' + pct + ')';
+    s.btnIn.disabled = s.z >= MAX - EPS;
+    s.btnOut.disabled = s.z <= MIN + EPS;
+    s.btnReset.title = '\u0110\u1EB7t l\u1EA1i 100%';
+    s.btnReset.disabled = Math.abs(s.z - 1) < EPS;
+  }
+
+  function setZoom(s, next) {
+    next = Math.round(next * 100) / 100;
+    if (next > MAX) { next = MAX; }
+    if (next < MIN) { next = MIN; }
+    if (Math.abs(next - s.z) < EPS) { refresh(s); return; }
+
+    var st = s.el.style;
+    clearTimeout(s.timer);
+
+    if (!s.active) {
+      // Lan dau roi khoi 100%: chot kich thuoc goc bang px de co the chuyen dong muot
+      var r = s.el.getBoundingClientRect();
+      s.w = r.width;
+      s.h = r.height;
+      st.transition = 'none';
+      st.maxWidth = 'none';
+      st.flexShrink = '0';
+      st.width = s.w + 'px';
+      st.height = s.h + 'px';
+      void s.el.offsetWidth;
+      s.active = true;
+    }
+
+    s.z = next;
+    st.transition = 'width ' + DUR + 'ms ease, height ' + DUR + 'ms ease';
+    st.width = (s.w * next) + 'px';
+    st.height = (s.h * next) + 'px';
+
+    if (Math.abs(next - 1) < EPS) {
+      // Ve 100%: tra lai nguyen trang thai CSS goc sau khi chuyen dong xong
+      s.timer = setTimeout(function () {
+        if (Math.abs(s.z - 1) < EPS && s.active) { restoreProps(s); s.active = false; }
+      }, DUR + 40);
+    }
+    refresh(s);
+  }
+
+  function rebase(s) {
+    if (!s.active) { return; }
+    // Man hinh doi kich thuoc / xoay: do lai kich thuoc goc roi ap lai ti le dang chon
+    restoreProps(s);
+    var r = s.el.getBoundingClientRect();
+    s.w = r.width;
+    s.h = r.height;
+    var st = s.el.style;
+    st.transition = 'none';
+    st.maxWidth = 'none';
+    st.flexShrink = '0';
+    st.width = (s.w * s.z) + 'px';
+    st.height = (s.h * s.z) + 'px';
+  }
+
+  function attach(el) {
+    var parent = el.parentNode;
+    if (!parent) { return false; }
+    var cs = window.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') { return false; }
+    var r = el.getBoundingClientRect();
+    if (r.width < MIN_W || r.height < MIN_H) { return false; }
+
+    seen.add(el);
+
+    var pw = parent.clientWidth || 0;
+    var block = cs.display === 'block' || (pw > 0 && r.width >= pw * 0.95);
+
+    var outer = document.createElement('span');
+    outer.className = 'tz-fig' + (block ? ' tz-block' : '');
+    if (cs.cssFloat && cs.cssFloat !== 'none') { outer.style.cssFloat = cs.cssFloat; }
+    var scroll = document.createElement('span');
+    scroll.className = 'tz-scroll';
+    var bar = document.createElement('span');
+    bar.className = 'tz-bar';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Zoom h\u00ECnh v\u1EBD');
+
+    var btnIn = document.createElement('button');
+    btnIn.type = 'button';
+    btnIn.textContent = '+';
+    btnIn.setAttribute('aria-label', 'Ph\u00F3ng to h\u00ECnh');
+    var btnOut = document.createElement('button');
+    btnOut.type = 'button';
+    btnOut.textContent = '\u2212';
+    btnOut.setAttribute('aria-label', 'Thu nh\u1ECF h\u00ECnh');
+
+    var btnReset = document.createElement('button');
+    btnReset.type = 'button';
+    btnReset.textContent = '\u21BA';
+    btnReset.setAttribute('aria-label', '\u0110\u1EB7t l\u1EA1i k\u00EDch th\u01B0\u1EDBc h\u00ECnh');
+
+    bar.appendChild(btnIn);
+    bar.appendChild(btnOut);
+    bar.appendChild(btnReset);
+
+    // Chuyen chinh phan tu hinh vao khung (khong sao chep, khong tao lai) -> giu nguyen thuoc tinh va su kien
+    parent.insertBefore(outer, el);
+    scroll.appendChild(el);
+    outer.appendChild(scroll);
+    outer.appendChild(bar);
+
+    var saved = {};
+    for (var i = 0; i < KEEP.length; i++) { saved[KEEP[i]] = el.style[KEEP[i]]; }
+    var s = { el: el, z: 1, w: 0, h: 0, active: false, timer: 0,
+              saved: saved, btnIn: btnIn, btnOut: btnOut, btnReset: btnReset };
+    figs.push(s);
+
+    btnIn.addEventListener('click', function (e) { stop(e); setZoom(s, s.z + STEP); });
+    btnOut.addEventListener('click', function (e) { stop(e); setZoom(s, s.z - STEP); });
+    btnReset.addEventListener('click', function (e) { stop(e); setZoom(s, 1); });
+    refresh(s);
+    return true;
+  }
+
+  function scan() {
+    var list = document.querySelectorAll('img, svg, canvas');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (seen.has(el)) { continue; }
+      if (el.ownerSVGElement) { continue; }                       // svg long ben trong svg khac
+      if (el.closest && el.closest(SKIP)) { continue; }           // cong thuc, nut, khung da xu ly
+      if (el.parentNode && el.parentNode.tagName === 'PICTURE') { continue; }
+      if (el.tagName === 'IMG' && !el.complete) {
+        if (!el.__tzHook) { el.__tzHook = true; el.addEventListener('load', schedule); }
+        continue;
+      }
+      attach(el);
+    }
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(scan, 120);
+  }
+
+  var rt = 0;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { for (var i = 0; i < figs.length; i++) { rebase(figs[i]); } }, 150);
+  });
+  window.addEventListener('orientationchange', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { for (var i = 0; i < figs.length; i++) { rebase(figs[i]); } }, 300);
+  });
+
+  function start() {
+    scan();
+    window.addEventListener('load', schedule);
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(document.documentElement, {
+        childList: true, subtree: true,
+        attributes: true, attributeFilter: ['style', 'class', 'hidden', 'src']
+      });
+    }
+  }
+
+  if (document.body) { start(); }
+  else { document.addEventListener('DOMContentLoaded', start); }
+})();
+</script>
+<!-- TZ-ZOOM-TOOL:JS:END -->
+</body>
+</html>
